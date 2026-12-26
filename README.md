@@ -97,6 +97,12 @@ Parcheador web **100 % local (en el navegador)** organizado por **Regiones (Hoen
 | `_REPEL_RTC_<CÓDIGO>.gba` | Repelentes + Reloj automático RTC, sin pantalla EV-IV *(Rubí/Zafiro)* |
 | `_PATCH_<CÓDIGO>.gba` | Sin módulos seleccionados; la ROM queda sin cambios |
 
+#### Informes para analizar el SID de la Trainer Card
+
+El botón **Descargar .txt** genera también una sección de análisis de Trainer Card: cadenas codificadas que contienen «ID», referencias desde código, candidatos de rutinas de conversión numérica e impresión de texto, desensamblado contextual y referencias a memoria. El análisis se ejecuta localmente y es de solo lectura; los candidatos son heurísticos y no representan offsets de parche confirmados.
+
+Para estudiar las diez variantes, carga cada ROM base limpia en su región correspondiente y comparte el `.txt` descargado para `AXVS`, `AXVE`, `AXPS`, `AXPE`, `BPES`, `BPEE`, `BPGS`, `BPGE`, `BPRS` y `BPRE`. Comparte únicamente los informes, no las ROMs.
+
 #### Controles dentro del juego
 - **Página 2 (`HABIL. POKÉMON` / `POKéMON SKILLS`) + `A`:** abre el visor nativo **EV-IV**.
 - **Huevo (Página 1) + `A`:** muestra los pasos exactos restantes para eclosionar. En Esmeralda aparece el aviso rojo **(A) EV-IV** en esa ficha.

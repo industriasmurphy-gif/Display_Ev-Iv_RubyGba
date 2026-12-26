@@ -6,6 +6,7 @@
 import { computeCrc32, formatHex, FreeSpaceBlock } from './gbaRomEngine';
 import { disassembleThumb } from './thumbDisassembler';
 import { RepelEngineSymbols, scanRepelEngineSymbols } from './reusableRepelEngine';
+import { buildTrainerCardForensics } from './trainerCardForensics';
 
 export type LeafGreenTargetId = 'BPGS' | 'BPGE' | 'BPRS' | 'BPRE';
 export type PokefireredEdition = 'LEAFGREEN' | 'FIRERED';
@@ -1377,6 +1378,10 @@ export function analyzeLeafGreenRom(
       }
     }
   }
+
+  lines.push(
+    ...buildTrainerCardForensics(bytes, [helpers.convertInt], [summary.addTextPrinter3Addr])
+  );
 
   return {
     target,

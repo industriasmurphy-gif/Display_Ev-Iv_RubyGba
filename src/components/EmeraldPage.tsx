@@ -683,32 +683,30 @@ export const EmeraldPage: React.FC<EmeraldPageProps> = ({
                                   <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399] shrink-0" />
                                   <span className="text-[#E6ECF5]">{t.freeSpace}</span>
                                 </div>
-                                {slot.analysis.freeSpaceBlocks.length > 1 ? (
-                                  <select
-                                    value={slot.selectedFreeSpace}
-                                    onChange={(e) =>
-                                      updateSlot(regionId, {
-                                        selectedFreeSpace: Number(e.target.value),
-                                        patchResult: null,
-                                      })
-                                    }
-                                    className="bg-[#0B1210] border border-[#234136] rounded px-2 py-1 text-xs font-mono text-[#DCE3F0]"
-                                  >
-                                    {slot.analysis.freeSpaceBlocks.slice(0, 5).map((blk) => (
-                                      <option key={blk.gbaAddress} value={blk.gbaAddress}>
-                                        {formatHex(blk.gbaAddress)} ({Math.round(blk.sizeBytes / 1024)} KB)
-                                      </option>
-                                    ))}
-                                  </select>
-                                ) : (
-                                  <span className="font-mono text-[#DCE3F0]">
-                                    {formatHex(slot.selectedFreeSpace)} (
-                                    {Math.round(
-                                      (slot.analysis.freeSpaceBlocks[0]?.sizeBytes ?? 0) / 1024
-                                    )}{' '}
-                                    KB)
-                                  </span>
-                                )}
+                                <select
+                                  value={slot.selectedFreeSpace}
+                                  onChange={(e) =>
+                                    updateSlot(regionId, {
+                                      selectedFreeSpace: Number(e.target.value),
+                                      patchResult: null,
+                                    })
+                                  }
+                                  disabled={slot.analysis.freeSpaceBlocks.length === 0}
+                                  className="bg-[#0B1210] border border-[#234136] rounded px-2 py-1 text-xs font-mono text-[#DCE3F0] disabled:opacity-50"
+                                >
+                                  {slot.analysis.freeSpaceBlocks.length > 0
+                                    ? slot.analysis.freeSpaceBlocks.slice(0, 5).map((blk) => (
+                                        <option key={blk.gbaAddress} value={blk.gbaAddress}>
+                                          {formatHex(blk.gbaAddress)} (
+                                          {Math.round(blk.sizeBytes / 1024)} KB)
+                                        </option>
+                                      ))
+                                    : (
+                                        <option value={slot.selectedFreeSpace}>
+                                          {formatHex(slot.selectedFreeSpace)} (0 KB)
+                                        </option>
+                                      )}
+                                </select>
                               </div>
                             </div>
 

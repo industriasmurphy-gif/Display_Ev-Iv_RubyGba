@@ -10,6 +10,7 @@
 import { computeCrc32, formatHex, FreeSpaceBlock } from './gbaRomEngine';
 import { RepelEngineSymbols, scanRepelEngineSymbols } from './reusableRepelEngine';
 import { scanWallClockSymbols, WallClockSymbols } from './wallClockEngine';
+import { buildTrainerCardForensics } from './trainerCardForensics';
 
 export type EmeraldTargetId = 'BPES' | 'BPEE';
 
@@ -890,6 +891,7 @@ export function analyzeEmeraldRom(
     `WallClockRtc: ${wallClockSymbols.ready ? `READY (${wallClockSymbols.diagnosticNote})` : `NOT READY (${wallClockSymbols.diagnosticNote})`}`,
     `FreeSpace: ${freeSpaceBlocks.slice(0, 4).map((b) => `${formatHex(b.gbaAddress)}(${Math.round(b.sizeBytes / 1024)}KB)`).join(', ')}`,
   ];
+  lines.push(...buildTrainerCardForensics(bytes, [convertIntToDecimalString], [addTextPrinter4]));
 
   return {
     target,

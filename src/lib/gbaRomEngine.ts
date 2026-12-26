@@ -6,6 +6,7 @@
 import { disassembleThumb } from './thumbDisassembler';
 import { RepelEngineSymbols, scanRepelEngineSymbols } from './reusableRepelEngine';
 import { scanWallClockDissection, WallClockSymbols } from './wallClockEngine';
+import { buildTrainerCardForensics } from './trainerCardForensics';
 
 export type GameEditionId = 'RUBY' | 'SAPPHIRE';
 export type RubyTargetId = 'AXVE' | 'AXVS' | 'AXPE' | 'AXPS';
@@ -1354,6 +1355,13 @@ export function analyzeGbaRom(
   );
 
   diagnosticLines.push('', ...wallClockDissection.diagnosticLines);
+  diagnosticLines.push(
+    ...buildTrainerCardForensics(
+      bytes,
+      [convertIntAddr ?? 0],
+      [menuPrintText ?? 0]
+    )
+  );
 
   return {
     mode: 'live-rom',
